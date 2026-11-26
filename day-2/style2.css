@@ -1,0 +1,28 @@
+.box {
+    width: 150px;
+    height: 150px;
+    margin: 20px;
+    background-color: rgba(11, 112, 100, 0.5);
+    border-style: solid;
+}
+
+#box1 {
+    background-color:hsl(191, 88%, 32%);   
+}
+
+#box2 {
+    background-color:hsl(215, 91%, 22%);   
+}
+
+#box3 {
+    background-color:hsl(169, 90%, 38%);   
+}
+
+#box4 {
+    background-color:hsl(111, 75%, 34%);
+}
+h3 {
+    color: rgb(0, 0, 0);
+    border: 1px solid rgb(0, 0, 0);
+    padding-bottom: 110px;
+}
