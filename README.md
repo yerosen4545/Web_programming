@@ -4,7 +4,7 @@ Coursework for the Web Programming course.
 
 ## Structure
 
-- `day-1/` – `day-7/` — daily exercises
+- `days/day-1/` – `days/day-7/` — daily exercises
 - `assignments/`
   - `bootstrap-clone/` — Bootstrap "Creative Workshop" page clone
   - `html-studio-lab/` — HTML Studio Lab
