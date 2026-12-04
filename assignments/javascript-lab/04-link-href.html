@@ -9,8 +9,34 @@
   </head>
   <body>
 
-    <div class="container py-4">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6 text-center">
+                <div class="card shadow-sm text-start">
+                  <div class="card-body p-5">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <a id="portfolioLink" href="https://yerosen-portfolio.vercel.app">View my Portfolio</a>
+                      <button id="button" type="button" class="btn btn-primary rounded-pill px-4">Show href</button>
+                    </div>
+                    <p id="output" class="display-number fw-800 bg-primary-subtle rounded px-3 py-2 mb-0 d-none" aria-live="polite"></p>
+                  </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <script>
+      const portfolioLink = document.getElementById("portfolioLink");
+      const button = document.getElementById("button");
+      const output = document.getElementById("output");
+
+
+      button.addEventListener("click", () => {
+        output.textContent = portfolioLink.getAttribute("href");
+        output.classList.remove("d-none");
+        output.classList.add("d-inline-block");
+      });
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   </body>
