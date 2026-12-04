@@ -5,6 +5,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: var(--font-display);
@@ -17,13 +25,22 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 600;
 }
 
+.list-group-item {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+#fullName:empty {
+  display: none !important;
+}
+
 .fw-800 {
   font-weight: 800;
 }
 
 .display-number {
   font-family: var(--font-display);
-  font-weight: 700;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
