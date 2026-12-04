@@ -9,8 +9,74 @@
   </head>
   <body>
 
-    <div class="container py-4">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4 p-md-5">
+                        <p class="label-mono text-secondary mb-4">Grade calculator</p>
+                        <form id="gradeForm" class="row g-3" novalidate>
+                            <div class="col-12">
+                                <label for="studentName" class="form-label font-mono fw-medium">Student name</label>
+                                <input type="text" class="form-control font-display" id="studentName" autocomplete="off">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label for="mark" class="form-label font-mono fw-medium">Mark (0 to 100)</label>
+                                <input type="number" class="form-control font-display" id="mark" min="0" max="100" step="any" inputmode="decimal">
+                            </div>
+                            <div class="col-12 col-sm-6 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary rounded-pill px-4 w-100">Show grade</button>
+                            </div>
+                        </form>
+                        <p id="result" class="display-number fw-800 fs-5 rounded p-3 mt-4 mb-0 d-none" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <script>
+      const form = document.getElementById("gradeForm");
+      const nameInput = document.getElementById("studentName");
+      const markInput = document.getElementById("mark");
+      const result = document.getElementById("result");
+
+      function getGrade(mark) {
+        if (mark >= 90) return "A";
+        if (mark >= 80) return "B";
+        if (mark >= 70) return "C";
+        if (mark >= 60) return "D";
+        return "F";
+      }
+
+      function showMessage(text, isError) {
+        result.textContent = text;
+        result.classList.remove("d-none", "bg-primary-subtle", "bg-danger-subtle", "text-danger-emphasis");
+        result.classList.add(isError ? "bg-danger-subtle" : "bg-primary-subtle");
+        if (isError) result.classList.add("text-danger-emphasis");
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const mark = Number(markInput.value);
+
+        if (name === "") {
+          showMessage("Please enter the student's name.", true);
+          nameInput.focus();
+          return;
+        }
+
+        if (markInput.value === "" || Number.isNaN(mark) || mark < 0 || mark > 100) {
+          showMessage("Mark must be between 0 and 100.", true);
+          markInput.focus();
+          return;
+        }
+
+        showMessage(`${name} — ${getGrade(mark)}`, false);
+      });
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   </body>
