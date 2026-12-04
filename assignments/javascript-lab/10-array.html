@@ -10,7 +10,61 @@
   <body>
 
     <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-3">Add to an array</h1>
+                        <form id="arrayForm" novalidate>
+                            <label for="arrayValue" class="visually-hidden">Value to add</label>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <input type="text" id="arrayValue" class="form-control font-display flex-grow-1" autocomplete="off">
+                                <button type="submit" class="btn btn-primary">Add</button>
+                                <button type="button" id="displayButton" class="btn btn-primary">Display</button>
+                            </div>
+                        </form>
+                        <p id="message" class="small text-danger mt-2 mb-0 d-none" role="alert"></p>
+                        <pre id="output" class="font-mono mb-0 mt-3 d-none" aria-live="polite"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <script>
+      const values = [];
+      const form = document.getElementById("arrayForm");
+      const valueInput = document.getElementById("arrayValue");
+      const displayButton = document.getElementById("displayButton");
+      const message = document.getElementById("message");
+      const output = document.getElementById("output");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const value = valueInput.value.trim();
+
+        if (value === "") {
+          message.textContent = "Enter a value to add.";
+          message.classList.remove("d-none");
+          valueInput.focus();
+          return;
+        }
+
+        values.push(value);
+        valueInput.value = "";
+        message.classList.add("d-none");
+        output.classList.add("d-none");
+        valueInput.focus();
+      });
+
+      displayButton.addEventListener("click", () => {
+        output.textContent = values.length
+          ? values.map((value, index) => `Element ${index} = ${value}`).join("\n")
+          : "The array is empty.";
+        output.classList.remove("d-none");
+        message.classList.add("d-none");
+      });
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   </body>
